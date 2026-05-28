@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        /* Soft Pink Background */
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #FFF0F5; /* Soft Lavender Blush */
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #4A3E3D;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Container Card */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(235, 180, 188, 0.4);
+            max-width: 480px;
+            width: 85%;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 192, 203, 0.6);
+            z-index: 2;
+        }
+
+        /* --- DETAILED LILY FLOWER (CSS ART) --- */
+        .lily-container {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px auto;
+            position: relative;
+        }
+
+        /* Elegant, elongated petals */
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, #ffffff 40%, #FFB6C1 100%);
+            border-radius: 0% 100% 0% 100%;
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            box-shadow: -2px 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Large Outer Petals */
+        .p1 { width: 45px; height: 90px; top: 25px; left: 47px; transform: rotate(0deg); }
+        .p2 { width: 45px; height: 90px; top: 25px; left: 47px; transform: rotate(60deg); }
+        .p3 { width: 45px; height: 90px; top: 25px; left: 47px; transform: rotate(120deg); }
+        .p4 { width: 45px; height: 90px; top: 25px; left: 47px; transform: rotate(180deg); }
+        .p5 { width: 45px; height: 90px; top: 25px; left: 47px; transform: rotate(240deg); }
+        .p6 { width: 45px; height: 90px; top: 25px; left: 47px; transform: rotate(300deg); }
+
+        /* Smaller Inner Petals for Depth */
+        .inner-petal {
+            position: absolute;
+            background: linear-gradient(135deg, #ffffff 30%, #FF69B4 100%);
+            border-radius: 0% 100% 0% 100%;
+            width: 30px;
+            height: 70px;
+            top: 35px;
+            left: 55px;
+            opacity: 0.9;
+        }
+        .ip1 { transform: rotate(30deg); }
+        .ip2 { transform: rotate(90deg); }
+        .ip3 { transform: rotate(150deg); }
+        .ip4 { transform: rotate(210deg); }
+        .ip5 { transform: rotate(270deg); }
+        .ip6 { transform: rotate(330deg); }
+
+        /* Lily Pistil / Stamens extending out */
+        .stamen {
+            position: absolute;
+            width: 3px;
+            height: 35px;
+            background: #98FB98; /* Pale Green Stem */
+            top: 35px;
+            left: 68px;
+            transform-origin: bottom center;
+        }
+        /* Golden pollen tips */
+        .stamen::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -2px;
+            width: 7px;
+            height: 5px;
+            background: #DAA520; /* Goldenrod pollen */
+            border-radius: 50%;
+        }
+        .s1 { transform: rotate(15deg); }
+        .s2 { transform: rotate(135deg); }
+        .s3 { transform: rotate(255deg); }
+
+        .lily-center {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #FFF8DC;
+            border-radius: 50%;
+            top: 62px;
+            left: 62px;
+            box-shadow: 0 0 10px #FFD700;
+            z-index: 5;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Didot', 'Bodoni MT', serif;
+            font-size: 2.3rem;
+            color: #D87093;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #C71585;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* Interactive Button */
+        .heart-btn {
+            background-color: #FFB6C1;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.5);
+            font-family: 'Georgia', serif;
+        }
+
+        .heart-btn:hover {
+            background-color: #FF69B4;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        #extra-message {
+            margin-top: 20px;
+            font-style: italic;
+            color: #D87093;
+            min-height: 24px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        /* Audio Player Styling */
+        .audio-container {
+            margin-top: 25px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .audio-container:hover {
+            opacity: 1;
+        }
+        audio {
+            height: 30px;
+            width: 220px;
+        }
+
+        /* Falling Petals Animation Background */
+        .falling-petal {
+            position: absolute;
+            background: linear-gradient(#ffffff, #FFB6C1);
+            border-radius: 0 100% 0 100%;
+            opacity: 0.3;
+            animation: fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Falling Petals -->
+    <div class="falling-petal" style="width:15px; height:25px; left:10%; animation-duration: 8s;"></div>
+    <div class="falling-petal" style="width:10px; height:18px; left:40%; animation-duration: 12s; animation-delay: 2s;"></div>
+    <div class="falling-petal" style="width:12px; height:22px; left:70%; animation-duration: 10s; animation-delay: 1s;"></div>
+    <div class="falling-petal" style="width:8px; height:15px; left:85%; animation-duration: 14s; animation-delay: 4s;"></div>
+
+    <div class="card">
+        <!-- Upgraded Detailed Lily Flower -->
+        <div class="lily-container">
+            <!-- Outer Petals -->
+            <div class="petal p1"></div>
+            <div class="petal p2"></div>
+            <div class="petal p3"></div>
+            <div class="petal p4"></div>
+            <div class="petal p5"></div>
+            <div class="petal p6"></div>
+            
+            <!-- Inner Layers -->
+            <div class="inner-petal ip1"></div>
+            <div class="inner-petal ip2"></div>
+            <div class="inner-petal ip3"></div>
+            <div class="inner-petal ip4"></div>
+            <div class="inner-petal ip5"></div>
+            <div class="inner-petal ip6"></div>
+
+            <!-- Green/Gold Stamens -->
+            <div class="stamen s1"></div>
+            <div class="stamen s2"></div>
+            <div class="stamen s3"></div>
+
+            <div class="lily-center"></div>
+        </div>
+
+        <h1>BY BRO NY SMOS HOR LAB JAOL</h1>
+        <div class="subtitle">For Hor Hor</div>
+        
+        <p>
+            B somtus ahh babe,yub minh b neak khos ahh b neak oy o eng bad mood ah men mok pi ahrom o ey te because b neak tver ng. Lv kom kit jren ey nah b sorry and dont forget to smile nah smile o muy happy ma milky way(kom plex smile ahh b hack jol camera jam mer hai),LOVE YOU INFINITELY OUN HOR and Miss you every millsecond oun(J'LANH JOM YEAK HAIIIIII).
+        </p>
+
+        <!-- Clicking this triggers both the text and the music play -->
+        <button class="heart-btn" onclick="acceptApology()">I love you, forgive me?</button>
+        
+        <div id="extra-message">Please forgive me nah oun? ❤️</div>
+
+        <!-- Audio Player Section -->
+        <div class="audio-container">
+            <!-- REPLACE THE LINK BELOW WITH YOUR OWN MUSIC LINK IF YOU WANT -->
+            <audio id="bg-music" controls loop>
+                <source src="https://open.spotify.com/track/5y2ijHECwFYWqcAHKTZgzD?si=7828691515864616.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        function acceptApology() {
+            // 1. Update the message text smoothly
+            const messageDiv = document.getElementById('extra-message');
+            messageDiv.innerHTML = "Kom oorn jit yu pek ah o ml. ber nv kur b thot vdo oy mer tt ot norr? ✨";
+            messageDiv.style.opacity = 1;
+            
+            // 2. Play the background music safely after user gesture
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => {
+                console.log("Playback prevented by browser until fully interacted with.");
+            });
+        }
+    </script>
+
+</body>
+</html>
